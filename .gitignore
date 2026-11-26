@@ -1,0 +1,23 @@
+.env
+.netlify
+.hugo_build.lock
+node_modules
+public
+resources
+
+# Local test videos (production videos are hosted on YouTube)
+static/videos/
+
+# Video and audio files (never committed)
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.m4a
+
+# Wrangler local state
+.wrangler/
+
+# OS
+.DS_Store
