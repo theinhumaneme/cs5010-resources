@@ -1,6 +1,6 @@
 // Serve public/ with the real headers from static/_headers ("/*" block) and load a page in
 // headless Chrome: reports CSP violations, broken images, and saves light/dark screenshots.
-// Usage: [SITE_PUBLIC=<built dir>] node scripts/check-page.mjs /blog/patterns/state-pattern/ out-prefix
+// Usage: [SITE_PUBLIC=<built dir>] node scripts/check-page.mjs /patterns/state-pattern/ out-prefix
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 import puppeteer from 'puppeteer';
 const [route = '/', prefix = 'page'] = process.argv.slice(2);

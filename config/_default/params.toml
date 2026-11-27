@@ -4,7 +4,7 @@ description = "Welcome to Patternsmith, programmatic content Generation with Lan
 images = ["cover.png"]
 
 # mainSections
-mainSections = ["docs", "blog"]
+mainSections = ["patterns", "code-smells", "testing", "fundamentals"]
 
 # Enable mathematical rendering on every page (unless you set the `math` parameter to `false` in front matter)
 math = false # false (default) or true
@@ -140,7 +140,7 @@ mathEngine = "KaTeX" # "KaTeX" (default) or "MathJax"
     name = "Thulite" # Name of Organization or Person
     sameAs = [] # E.g. ["https://github.com/thuliteio/thulite", "https://fosstodon.org/@thulite"]
     images = ["cover.png"] # ["cover.png"] (default)
-    article = [] # Article sections
+    article = ["patterns", "code-smells", "testing", "fundamentals"] # Article sections
     newsArticle = [] # NewsArticle sections
-    blogPosting = ["blog"] # BlogPosting sections
+    blogPosting = [] # BlogPosting sections
     product = [] # Product sections

@@ -19,28 +19,23 @@
 
 [[main]]
   name = "Patterns"
-  url = "/blog/patterns/"
+  url = "/patterns/"
   weight = 20
 
 [[main]]
   name = "Code Smells"
-  url = "/blog/code-smells/"
+  url = "/code-smells/"
   weight = 25
 
 [[main]]
   name = "Testing"
-  url = "/blog/testing/"
+  url = "/testing/"
   weight = 26
 
 [[main]]
   name = "Fundamentals"
-  url = "/blog/fundamentals/"
+  url = "/fundamentals/"
   weight = 27
-
-[[main]]
-  name = "Blog"
-  url = "/blog/"
-  weight = 30
 
 [[social]]
   name = "GitHub"
