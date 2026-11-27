@@ -15,7 +15,7 @@
 # log in once with `npx wrangler login`, or set CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID for CI.
 set -euo pipefail
 
-PROJECT="patternsmith"
+PROJECT="cs5010"
 PROD_BRANCH="main"
 WRANGLER="npx --yes wrangler@4"
 MAX_BYTES=$((25 * 1024 * 1024))   # Cloudflare Pages per-file limit (25 MiB)

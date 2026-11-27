@@ -28,19 +28,14 @@
   weight = 25
 
 [[main]]
+  name = "Testing"
+  url = "/blog/testing/"
+  weight = 26
+
+[[main]]
   name = "Fundamentals"
   url = "/blog/fundamentals/"
   weight = 27
-
-[[main]]
-  name = "Algorithms"
-  url = "/blog/algorithms/"
-  weight = 28
-
-[[main]]
-  name = "Finance"
-  url = "/blog/finance/"
-  weight = 29
 
 [[main]]
   name = "Blog"
