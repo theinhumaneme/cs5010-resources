@@ -1,6 +1,6 @@
 # Hugo
 title = "Pattern Smith"
-description = "Welcome to Patternsmith, programmatic content Generation with LangGraph"
+description = "Narrated video lessons and articles for CS5010 Programming Design Paradigms: design patterns, code smells, testing and object-oriented fundamentals in Java."
 images = ["cover.png"]
 
 # mainSections
@@ -11,7 +11,7 @@ math = false # false (default) or true
 mathEngine = "KaTeX" # "KaTeX" (default) or "MathJax"
 
 [social]
-  twitter = "getdoks"
+  twitter = ""
 
 # Doks (doks-core submodule at themes/doks-core)
 [doks]
@@ -80,7 +80,7 @@ mathEngine = "KaTeX" # "KaTeX" (default) or "MathJax"
   editPage = false # false (default) or true
   lastMod = false # false (default) or true
   repoHost = "GitHub" # GitHub (default), Gitea, GitLab, Bitbucket, or BitbucketServer
-  docsRepo = "https://github.com/h-enk/doks"
+  docsRepo = "https://github.com/theinhumaneme/cs5010-resources"
   docsRepoBranch = "main" # main (default), master, or <branch name>
   docsRepoSubPath = "" # "" (none, default) or <sub path>
 
@@ -137,7 +137,7 @@ mathEngine = "KaTeX" # "KaTeX" (default) or "MathJax"
   [seo.schemas]
     type = "Organization" # Organization (default) or Person
     logo = "favicon-512x512.png" # Logo of Organization — favicon-512x512.png (default)
-    name = "Thulite" # Name of Organization or Person
+    name = "Kalyan Mudumby" # Name of Organization or Person
     sameAs = [] # E.g. ["https://github.com/thuliteio/thulite", "https://fosstodon.org/@thulite"]
     images = ["cover.png"] # ["cover.png"] (default)
     article = ["patterns", "code-smells", "testing", "fundamentals"] # Article sections

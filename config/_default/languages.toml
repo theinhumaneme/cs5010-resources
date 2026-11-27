@@ -5,7 +5,7 @@
   [en.params]
     languageISO = "EN"
     languageTag = "en-US"
-    footer = 'Brought to you by <a class="text-muted" href="https://kalyanmudumby.com/">Kalyan Mudumby</a>'
+    footer = '<a class="text-muted" href="https://kalyanmudumby.com/">CS5010 Resources</a> · <a class="text-muted" href="https://github.com/theinhumaneme/cs5010-resources">Star on GitHub</a> · <a class="text-muted" href="https://github.com/theinhumaneme/cs5010-resources/issues">Feedback</a> · Not affiliated with Northeastern University'
     alertText = '<a class="alert-link stretched-link fw-normal" href="/blog/example-post/">Doks version 1.0 just shipped!</a>'
 
 [de]

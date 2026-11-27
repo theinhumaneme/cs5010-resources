@@ -1,7 +1,7 @@
 {
-  "name": "patternsmith-docs",
+  "name": "cs5010-site",
   "version": "1.9.1",
-  "description": "Doks theme",
+  "description": "CS5010 Programming Design Paradigms lessons (Hugo + Doks)",
   "author": "Thulite",
   "license": "MIT",
   "repository": {

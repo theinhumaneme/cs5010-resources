@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Build the site and deploy it to Cloudflare Pages (project "patternsmith", see wrangler.toml).
+# Build the site and deploy it to Cloudflare Pages (project "cs5010").
 #
 # Usage (from anywhere):
 #   site/scripts/deploy.sh               # production deploy (branch main), asks before uploading
-#   site/scripts/deploy.sh --preview     # preview deploy (branch "preview" → <hash>.patternsmith.pages.dev)
+#   site/scripts/deploy.sh --preview     # preview deploy (branch "preview" → <hash>.cs5010.pages.dev)
 #   site/scripts/deploy.sh --dry-run     # build + checks only, no upload
 #   site/scripts/deploy.sh --yes         # skip the confirmation prompt
 #   BRANCH=my-feature site/scripts/deploy.sh --preview   # custom preview branch name
@@ -60,7 +60,7 @@ if [[ -n "$(git status --porcelain -- . 2>/dev/null)" ]]; then
 fi
 
 # --- Build -------------------------------------------------------------------------------
-OUT="$(mktemp -d "${TMPDIR:-/tmp}/patternsmith-deploy.XXXXXX")"
+OUT="$(mktemp -d "${TMPDIR:-/tmp}/cs5010-deploy.XXXXXX")"
 trap 'rm -rf "$OUT"' EXIT
 
 say "Building with $(hugo version | awk '{print $1, $2}') into $OUT"

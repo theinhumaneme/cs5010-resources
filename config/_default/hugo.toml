@@ -1,5 +1,5 @@
-title = "Patternsmith"
-baseurl = "https://patternsmith.distroy.dev/"
+title = "CS5010"
+baseurl = "https://cs5010.pages.dev/"
 disableAliases = true
 disableHugoGeneratorInject = true
 # disableKinds = ["taxonomy", "term"]

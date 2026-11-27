@@ -1,1 +1,10 @@
 // Put your custom SCSS variables here
+
+// CS5010 accent colour: indigo (2026-11-27). Only colours change; the Doks layout and fonts stay as they are.
+$primary: hsl(243, 75%, 59%);
+$info: $primary;
+$link-color-dark: hsl(243, 100%, 82%);
+$button-color-dark: $link-color-dark;
+$focus-color-dark: $link-color-dark;
+$navbar-dark-hover-color: $link-color-dark;
+$navbar-dark-active-color: $link-color-dark;
