@@ -77,6 +77,9 @@
       {{ if and (in (site.Data.course.series | default slice) .Section) (gt (len $flat) 1) -}}
       <p class="lesson-part small text-body-secondary">Part {{ $pos }} of {{ len $flat }}</p>
       {{- end }}
+      <div class="lesson-tools">
+        <button type="button" class="btn btn-sm btn-outline-secondary zen-toggle" data-zen-toggle aria-pressed="false" title="Zen mode (Z)"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="16" height="16" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M4 8v-2a2 2 0 0 1 2 -2h2"></path><path d="M4 16v2a2 2 0 0 0 2 2h2"></path><path d="M16 4h2a2 2 0 0 1 2 2v2"></path><path d="M16 20h2a2 2 0 0 0 2 -2v-2"></path></svg> <span data-zen-label>Zen mode</span></button>
+      </div>
     </header>
     {{ with .Params.summary -}}<p class="lead">{{ . }}</p>{{ end -}}
 

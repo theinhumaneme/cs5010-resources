@@ -69,3 +69,4 @@ import 'js/progress.js';
 import 'js/keyboard.js';
 import 'js/jump-spy.js';
 import 'js/notfound.js';
+import 'js/zen.js';

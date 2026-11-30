@@ -1,1 +1,3 @@
 <!-- Insert scripts NOT needed by stylesheets here -->
+{{- /* Zen mode: tiny blocking script, applies the persisted state before first paint (no flash). */ -}}
+{{- partial "footer/esbuild" (dict "src" "js/zen-init.js" "transpile" false) }}
