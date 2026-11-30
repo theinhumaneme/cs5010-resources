@@ -50,10 +50,10 @@ mathEngine = "KaTeX" # "KaTeX" (default) or "MathJax"
   # Nav
   sectionSwitcher = false # true or false (default)
   sectionNav = ["docs"] # ["docs"] (default) or list of sections (e.g. ["docs", "guides"])
-  toTopButton = false # false (default) or true
+  toTopButton = true # false (default) or true
   breadcrumbTrail = false # false (default) or true
   headlineHash = true # true (default) or false
-  scrollSpy = true # true (default) or false
+  scrollSpy = false # false: theme ScrollSpy (Bootstrap) ignores scroll-margin; assets/js/custom.js has its own
 
   # Multilingual
   multilingualMode = false # false (default) or true
