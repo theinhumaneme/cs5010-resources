@@ -1,0 +1,79 @@
+// Styles for JS-driven features (assets/js/progress.js, assets/js/keyboard.js, assets/js/jump-spy.js).
+// Classes added only by JavaScript must also be listed in the PurgeCSS safelist in config/postcss.config.js.
+
+// --- Read marks -------------------------------------------------------------------------
+// Check icon (data: URI SVG is CSP-safe). Colour is baked in; success green works on both themes.
+$check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23198754' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.5'/%3E%3C/svg%3E");
+
+a.section-menu-link.is-read::after {
+  content: "";
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-left: 0.4em;
+  vertical-align: -0.1em;
+  background: $check-icon center / contain no-repeat;
+}
+
+.lesson-card {
+  position: relative;
+}
+
+.lesson-card.is-read::after {
+  content: "\2713  Read";
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--bs-success);
+  pointer-events: none;
+}
+
+a[data-lesson-link].is-read:not(.section-menu-link)::after {
+  content: " \2713";
+  color: var(--bs-success);
+}
+
+// Mark-as-read button. Driven through Bootstrap's --bs-btn-* variables so every state
+// (rest, hover, focus, active) stays consistent in light and dark mode.
+.btn[data-mark-read] {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--bs-border-color);
+  --bs-btn-hover-color: var(--bs-body-color);
+  --bs-btn-hover-bg: var(--bs-tertiary-bg);
+  --bs-btn-hover-border-color: var(--bs-secondary-color);
+  --bs-btn-active-color: var(--bs-body-color);
+  --bs-btn-active-bg: var(--bs-secondary-bg);
+  --bs-btn-active-border-color: var(--bs-secondary-color);
+  --bs-btn-focus-shadow-rgb: var(--bs-secondary-rgb);
+  border-radius: 999px;
+  padding-inline: 0.9rem;
+  cursor: pointer;
+}
+
+.btn[data-mark-read].is-read {
+  --bs-btn-color: var(--bs-success-text-emphasis);
+  --bs-btn-bg: var(--bs-success-bg-subtle);
+  --bs-btn-border-color: var(--bs-success-border-subtle);
+  --bs-btn-hover-color: var(--bs-success-text-emphasis);
+  --bs-btn-hover-bg: var(--bs-success-bg-subtle);
+  --bs-btn-hover-border-color: var(--bs-success);
+  --bs-btn-active-color: var(--bs-success-text-emphasis);
+  --bs-btn-active-bg: var(--bs-success-bg-subtle);
+  --bs-btn-active-border-color: var(--bs-success);
+  --bs-btn-focus-shadow-rgb: var(--bs-success-rgb);
+}
+
+[data-section-progress] {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--bs-secondary-color);
+}
+
+// --- Jump bar scrollspy -----------------------------------------------------------------
+a.jump-bar-link.is-active {
+  color: var(--bs-link-color);
+  background-color: var(--bs-body-bg);
+}
