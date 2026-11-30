@@ -1,0 +1,37 @@
+{{- /*
+  Markdown table render hook: wraps every table in .table-responsive so wide tables scroll inside
+  their own box instead of widening the page on phones (several lessons have 3–4 column tables).
+  Mirrors Hugo's default table output, but column alignment uses Bootstrap classes (text-start/
+  text-center/text-end) instead of style="" attributes, which the CSP blocks. {.class} attributes stay on <table>.
+*/ -}}
+<div class="table-responsive">
+  <table
+    {{- range $k, $v := .Attributes }}
+      {{- if $v }}
+        {{- printf " %s=%q" $k $v | safeHTMLAttr }}
+      {{- end }}
+    {{- end }}>
+    <thead>
+      {{- range .THead }}
+        <tr>
+          {{- range . }}
+            <th {{- with .Alignment }} class="{{ index (dict "left" "text-start" "center" "text-center" "right" "text-end") . }}"{{ end -}}>
+              {{- .Text -}}
+            </th>
+          {{- end }}
+        </tr>
+      {{- end }}
+    </thead>
+    <tbody>
+      {{- range .TBody }}
+        <tr>
+          {{- range . }}
+            <td {{- with .Alignment }} class="{{ index (dict "left" "text-start" "center" "text-center" "right" "text-end") . }}"{{ end -}}>
+              {{- .Text -}}
+            </td>
+          {{- end }}
+        </tr>
+      {{- end }}
+    </tbody>
+  </table>
+</div>

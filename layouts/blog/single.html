@@ -1,0 +1,142 @@
+{{- /*
+  Lesson page (overrides themes/doks-core/layouts/blog/single.html for the course sections).
+  Adds: breadcrumb, grouped "In this section" sidebar, sticky "On this page" TOC with scrollspy,
+  mobile drop-downs for both, heading anchors, and Previous / Next in reading order.
+*/ -}}
+{{ define "main" }}
+{{- $section := .CurrentSection -}}
+{{- $groups := partialCached "nav/section-groups.html" .Section .Section -}}
+{{- $flat := slice -}}
+{{- $group := dict -}}
+{{- range $groups -}}
+  {{- $g := . -}}
+  {{- range .pages }}{{ $flat = $flat | append . }}{{ if eq . $ }}{{ $group = $g }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $prev := false -}}{{- $next := false -}}{{- $pos := 0 -}}
+{{- $prevSection := false -}}{{- $nextSection := false -}}
+{{- range $i, $p := $flat -}}
+  {{- if eq $p $ -}}
+    {{- $pos = add $i 1 -}}
+    {{- if gt $i 0 }}{{ $prev = index $flat (sub $i 1) }}{{ end -}}
+    {{- if lt (add $i 1) (len $flat) }}{{ $next = index $flat (add $i 1) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- /* Continue across sections (data/course.toml order): first lesson's Prev is the previous
+       section's last lesson, last lesson's Next is the next section's first lesson. */ -}}
+{{- $order := site.Data.course.order | default slice -}}
+{{- $idx := -1 -}}
+{{- range $i, $s := $order }}{{ if eq $s $.Section }}{{ $idx = $i }}{{ end }}{{ end -}}
+{{- if and (not $prev) (gt $idx 0) -}}
+  {{- $ps := index $order (sub $idx 1) -}}
+  {{- $pg := partialCached "nav/section-groups.html" $ps $ps -}}
+  {{- $pp := slice -}}{{- range $pg }}{{ $pp = $pp | append .pages }}{{ end -}}
+  {{- with $pp }}{{ $prev = index . (sub (len .) 1) }}{{ $prevSection = site.GetPage (printf "/%s" $ps) }}{{ end -}}
+{{- end -}}
+{{- if and (not $next) (ge $idx 0) (lt (add $idx 1) (len $order)) -}}
+  {{- $ns := index $order (add $idx 1) -}}
+  {{- $ng := partialCached "nav/section-groups.html" $ns $ns -}}
+  {{- $np := slice -}}{{- range $ng }}{{ $np = $np | append .pages }}{{ end -}}
+  {{- with $np }}{{ $next = index . 0 }}{{ $nextSection = site.GetPage (printf "/%s" $ns) }}{{ end -}}
+{{- end -}}
+{{- $hasToc := and (ne .Params.toc false) (partial "private/has-headings.html" .) -}}
+
+<div class="row lesson-layout">
+  <aside class="col-lg-4 col-xl-3 d-none d-lg-block lesson-sidebar" aria-label="{{ $section.Title }} lessons">
+    <div class="lesson-sidebar-inner">
+      <a class="section-menu-title" href="{{ $section.RelPermalink }}">{{ $section.Title }}</a>
+      {{ partial "nav/section-menu.html" . }}
+    </div>
+  </aside>
+
+  <article class="col-lg-12 col-xl-10 lesson-content" data-lesson-url="{{ .RelPermalink }}" data-lesson-title="{{ .LinkTitle }}" data-lesson-section="{{ .Section }}" data-section-title="{{ $section.Title }}">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb lesson-breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ site.Home.RelPermalink }}">{{ i18n "home" }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ $section.RelPermalink }}">{{ $section.Title }}</a></li>
+        {{ with $group.name }}<li class="breadcrumb-item"><a href="{{ $section.RelPermalink }}#{{ $group.id }}">{{ . }}</a></li>{{ end }}
+        <li class="breadcrumb-item active" aria-current="page">{{ .LinkTitle }}</li>
+      </ol>
+    </nav>
+
+    <div class="lesson-mobile-nav d-xl-none">
+      <details class="d-lg-none">
+        <summary>{{ $section.Title }}{{ if gt (len $flat) 1 }} · {{ $pos }} of {{ len $flat }}{{ end }}</summary>
+        <div class="lesson-mobile-panel">{{ partial "nav/section-menu.html" . }}</div>
+      </details>
+      {{ if $hasToc -}}
+      <details class="toc-dropdown">
+        <summary>{{ i18n "on_this_page" }}</summary>
+        <div class="lesson-mobile-panel page-links">{{ .TableOfContents }}</div>
+      </details>
+      {{- end }}
+    </div>
+
+    <header class="blog-header lesson-header">
+      <h1>{{ .Title }}</h1>
+      {{ partial "main/blog-meta.html" . }}
+      {{ if and (in (site.Data.course.series | default slice) .Section) (gt (len $flat) 1) -}}
+      <p class="lesson-part small text-body-secondary">Part {{ $pos }} of {{ len $flat }}</p>
+      {{- end }}
+    </header>
+    {{ with .Params.summary -}}<p class="lead">{{ . }}</p>{{ end -}}
+
+    <div class="lesson-body">
+      {{ if site.Params.doks.headlineHash -}}
+        {{ partial "main/headline-hash" .Content }}
+      {{- else -}}
+        {{ .Content }}
+      {{- end }}
+    </div>
+
+    {{ if .Params.tags -}}
+    <div class="tag-list-single">
+      {{ range .Params.tags -}}
+        <a class="btn btn-light" href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/" role="button">{{ . }}</a>
+      {{ end -}}
+    </div>
+    {{- end }}
+
+    <div class="lesson-progress-row"><button type="button" class="btn btn-sm btn-outline-secondary" data-mark-read hidden>Mark as read</button></div>
+
+    {{ if or $prev $next -}}
+    <nav class="page-nav lesson-pager d-flex flex-column flex-sm-row gap-3" aria-label="{{ $section.Title }} reading order">
+      {{ with $prev -}}
+      <div class="card w-100">
+        <div class="card-body d-flex">
+          <div class="d-flex flex-column justify-content-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-arrow-left" width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M5 12l14 0"></path><path d="M5 12l6 6"></path><path d="M5 12l6 -6"></path></svg>
+          </div>
+          <div class="d-flex flex-column">
+            <div class="text-body-secondary">Previous{{ with $prevSection }} · {{ .Title }}{{ end }}</div>
+            <a href="{{ .RelPermalink }}" class="stretched-link text-reset text-decoration-none" rel="prev">{{ .LinkTitle }}</a>
+          </div>
+        </div>
+      </div>
+      {{- else -}}<div class="w-100 d-none d-sm-block"></div>{{- end }}
+      {{ with $next -}}
+      <div class="card text-end w-100">
+        <div class="card-body d-flex justify-content-end">
+          <div class="d-flex flex-column">
+            <div class="text-body-secondary">Next{{ with $nextSection }} · {{ .Title }}{{ end }}</div>
+            <a href="{{ .RelPermalink }}" class="stretched-link text-reset text-decoration-none" rel="next">{{ .LinkTitle }}</a>
+          </div>
+          <div class="d-flex flex-column justify-content-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-arrow-right" width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M5 12l14 0"></path><path d="M13 18l6 -6"></path><path d="M13 6l6 6"></path></svg>
+          </div>
+        </div>
+      </div>
+      {{- else -}}<div class="w-100 d-none d-sm-block"></div>{{- end }}
+    </nav>
+    {{- end }}
+  </article>
+
+  {{ if $hasToc -}}
+  <nav class="col-xl-3 d-none d-xl-block lesson-toc" aria-label="{{ i18n "on_this_page" }}">
+    <div class="page-links">
+      <h3>{{ i18n "on_this_page" }}</h3>
+      {{ .TableOfContents | replaceRE "<nav id=\"TableOfContents\">" "<nav id=\"toc\" data-scrollspy>" | safeHTML }}
+    </div>
+  </nav>
+  {{- end }}
+</div>
+{{ end }}

@@ -1,0 +1,57 @@
+{{- /*
+  Section index (overrides themes/doks-core/layouts/blog/list.html for the course sections).
+  Every lesson on one page, grouped per data/navigation.toml, with a "Jump to" bar for the groups.
+  Replaces the theme's 10-per-page pagination, which split each 23-lesson catalog across 3 pages.
+*/ -}}
+{{ define "main" }}
+{{- $groups := partialCached "nav/section-groups.html" .Section .Section -}}
+{{- $total := 0 -}}{{- range $groups }}{{ $total = add $total (len .pages) }}{{ end -}}
+<div class="row justify-content-center">
+  <div class="col-md-12 col-lg-12 text-center">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb lesson-breadcrumb justify-content-center">
+        <li class="breadcrumb-item"><a href="{{ site.Home.RelPermalink }}">{{ i18n "home" }}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ .Title }}</li>
+      </ol>
+    </nav>
+    <h1>{{ .Params.headline | default .Title }}</h1>
+    {{ with .Params.summary -}}<p class="lead">{{ . }}</p>{{ end -}}
+    {{ with .Content -}}<div>{{ . }}</div>{{ end -}}
+    {{ if le (len $groups) 1 }}<p class="text-body-secondary small">{{ $total }} {{ cond (eq $total 1) "lesson" "lessons" }}</p>{{ end }}
+  </div>
+</div>
+
+{{ if gt (len $groups) 1 -}}
+<nav class="jump-bar" aria-label="Groups in this section">
+  <span class="jump-bar-total">{{ $total }} lessons</span>
+  <span class="jump-bar-progress" data-section-progress="{{ .Section }}" data-section-total="{{ $total }}" hidden></span>
+  <ul class="jump-bar-list">
+    {{ range $groups -}}
+    <li><a class="jump-bar-link" href="#{{ .id }}" data-group-id="{{ .id }}">{{ .name }}<span class="jump-bar-count" aria-label="{{ len .pages }} lessons">{{ len .pages }}</span></a></li>
+    {{ end -}}
+  </ul>
+</nav>
+{{- end }}
+
+{{ range $groups -}}
+<section class="section-group" {{ with .id }}id="{{ . }}"{{ end }} aria-labelledby="{{ .id }}-title">
+  {{ if .name -}}
+  <h2 class="h3 section-group-title" id="{{ .id }}-title">{{ .name }}</h2>
+  {{ with .description }}<p class="text-body-secondary">{{ . }}</p>{{ end }}
+  {{- end }}
+  <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+    {{ range $i, $p := .pages -}}
+    <div class="col">
+      <div class="card lesson-card h-100" data-lesson-link="{{ $p.RelPermalink }}">
+        <div class="card-body">
+          <h3 class="h5 card-title"><a class="stretched-link text-body" href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></h3>
+          <p class="card-text small text-body-secondary">{{ $p.Params.summary | default $p.Description | safeHTML }}</p>
+        </div>
+        <div class="card-footer small text-body-secondary">{{ $p.ReadingTime }}&nbsp;{{ i18n "minute" $p.ReadingTime }} read</div>
+      </div>
+    </div>
+    {{ end -}}
+  </div>
+</section>
+{{ end -}}
+{{ end }}
