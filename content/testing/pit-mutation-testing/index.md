@@ -7,8 +7,7 @@ date: 2026-11-26T00:00:00-05:00
 lastmod: 2026-11-26T00:00:00-05:00
 draft: false
 weight: 20
-categories: ["Testing"]
-tags: ["pit", "pitest", "mutation testing", "gradle", "junit", "java", "testing"]
+tags: ["pit", "pitest", "mutation testing", "gradle", "junit"]
 contributors: []
 pinned: false
 homepage: false

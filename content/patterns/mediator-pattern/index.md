@@ -7,8 +7,7 @@ date: 2026-11-26T00:00:00-05:00
 lastmod: 2026-11-26T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Design Patterns"]
-tags: ["mediator", "behavioral", "gof", "java", "coupling", "ui"]
+tags: ["mediator", "behavioral", "coupling", "ui"]
 contributors: []
 pinned: false
 homepage: false

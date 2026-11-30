@@ -7,8 +7,7 @@ date: 2026-11-26T00:00:00-05:00
 lastmod: 2026-11-26T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Design Patterns"]
-tags: ["prototype", "creational", "gof", "java", "copy-constructor", "deep-copy"]
+tags: ["prototype", "creational", "copy-constructor", "deep-copy"]
 contributors: []
 pinned: false
 homepage: false

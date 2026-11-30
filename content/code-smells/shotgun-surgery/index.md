@@ -6,8 +6,7 @@ date: 2026-11-24T00:00:00-05:00
 lastmod: 2026-11-24T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Code Smells"]
-tags: ["shotgun-surgery", "refactoring", "move-method", "inline-class", "divergent-change", "java"]
+tags: ["shotgun-surgery", "move-method", "inline-class", "divergent-change"]
 contributors: []
 pinned: false
 homepage: false

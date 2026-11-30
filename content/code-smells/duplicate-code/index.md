@@ -7,8 +7,7 @@ date: 2026-11-26T00:00:00-05:00
 lastmod: 2026-11-26T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Code Smells"]
-tags: ["duplicate-code", "refactoring", "extract-method", "extract-class", "dry", "template-method", "java"]
+tags: ["duplicate-code", "extract-method", "extract-class", "dry", "template-method"]
 contributors: []
 pinned: false
 homepage: false

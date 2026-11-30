@@ -6,8 +6,7 @@ date: 2026-11-25T00:00:00-05:00
 lastmod: 2026-11-25T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Code Smells"]
-tags: ["long-parameter-list", "refactoring", "preserve-whole-object", "replace-parameter-with-query", "flag-argument", "java"]
+tags: ["long-parameter-list", "preserve-whole-object", "replace-parameter-with-query", "flag-argument"]
 contributors: []
 pinned: false
 homepage: false

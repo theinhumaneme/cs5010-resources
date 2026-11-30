@@ -7,8 +7,7 @@ date: 2026-11-26T00:00:00-05:00
 lastmod: 2026-11-26T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Design Patterns"]
-tags: ["abstract-factory", "creational", "gof", "java", "factory"]
+tags: ["abstract-factory", "creational", "factory"]
 contributors: []
 pinned: false
 homepage: false

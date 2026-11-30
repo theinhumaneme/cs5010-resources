@@ -7,8 +7,7 @@ date: 2026-11-26T00:00:00-05:00
 lastmod: 2026-11-26T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Design Patterns"]
-tags: ["visitor", "behavioral", "gof", "java", "double-dispatch", "sealed-classes"]
+tags: ["visitor", "behavioral", "double-dispatch", "sealed-classes"]
 contributors: []
 pinned: false
 homepage: false

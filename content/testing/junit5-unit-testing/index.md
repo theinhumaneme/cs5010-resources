@@ -7,8 +7,7 @@ date: 2026-11-27T00:00:00-05:00
 lastmod: 2026-11-27T00:00:00-05:00
 draft: false
 weight: 5
-categories: ["Testing"]
-tags: ["junit", "junit 5", "unit testing", "gradle", "java", "testing"]
+tags: ["junit", "junit 5", "unit testing", "gradle"]
 contributors: []
 pinned: false
 homepage: false

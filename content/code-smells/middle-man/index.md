@@ -7,8 +7,7 @@ date: 2026-11-26T00:00:00-05:00
 lastmod: 2026-11-26T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Code Smells"]
-tags: ["middle-man", "refactoring", "remove-middle-man", "inline-method", "hide-delegate", "couplers", "java"]
+tags: ["middle-man", "remove-middle-man", "inline-method", "hide-delegate", "couplers"]
 contributors: []
 pinned: false
 homepage: false

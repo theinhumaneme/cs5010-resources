@@ -7,8 +7,7 @@ date: 2026-11-27T00:00:00-05:00
 lastmod: 2026-11-27T00:00:00-05:00
 draft: false
 weight: 30
-categories: ["Testing"]
-tags: ["mockito", "test doubles", "mocking", "junit", "gradle", "java", "testing"]
+tags: ["mockito", "test doubles", "mocking", "junit", "gradle"]
 contributors: []
 pinned: false
 homepage: false

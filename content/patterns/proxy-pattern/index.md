@@ -7,8 +7,7 @@ date: 2026-11-26T00:00:00-05:00
 lastmod: 2026-11-26T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Design Patterns"]
-tags: ["proxy", "structural", "gof", "java", "lazy-loading", "wrapper"]
+tags: ["proxy", "structural", "lazy-loading", "wrapper"]
 contributors: []
 pinned: false
 homepage: false

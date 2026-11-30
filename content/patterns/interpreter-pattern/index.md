@@ -7,8 +7,7 @@ date: 2026-11-27T00:00:00-05:00
 lastmod: 2026-11-27T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Design Patterns"]
-tags: ["interpreter", "behavioral", "gof", "java", "composite", "sealed-types"]
+tags: ["interpreter", "behavioral", "composite", "sealed-types"]
 contributors: []
 pinned: false
 homepage: false

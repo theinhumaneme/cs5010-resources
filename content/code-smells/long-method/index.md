@@ -6,8 +6,7 @@ date: 2026-11-24T00:00:00-05:00
 lastmod: 2026-11-24T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Code Smells"]
-tags: ["long-method", "refactoring", "extract-method", "replace-temp-with-query", "decompose-conditional", "java"]
+tags: ["long-method", "extract-method", "replace-temp-with-query", "decompose-conditional"]
 contributors: []
 pinned: false
 homepage: false

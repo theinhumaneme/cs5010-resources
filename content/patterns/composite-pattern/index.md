@@ -7,8 +7,7 @@ date: 2026-11-26T00:00:00-05:00
 lastmod: 2026-11-26T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Design Patterns"]
-tags: ["composite", "structural", "gof", "java", "recursion", "trees"]
+tags: ["composite", "structural", "recursion", "trees"]
 contributors: []
 pinned: false
 homepage: false

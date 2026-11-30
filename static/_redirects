@@ -5,5 +5,12 @@
 # Old /blog/ URLs moved to top-level sections (2026-11-27).
 /blog/*  /:splat  301
 
+# Categories taxonomy removed (2026-11-30); category pages map to their section.
+/categories/design-patterns/*  /patterns/  301
+/categories/code-smells/*  /code-smells/  301
+/categories/testing/*  /testing/  301
+/categories/fundamentals/*  /fundamentals/  301
+/categories/*  /  301
+
 # Serve the custom 404 page for any unmatched path.
 /*  /404/  404

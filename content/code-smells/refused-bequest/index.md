@@ -6,8 +6,7 @@ date: 2026-11-24T00:00:00-05:00
 lastmod: 2026-11-24T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Code Smells"]
-tags: ["refused-bequest", "refactoring", "liskov-substitution", "composition-over-inheritance", "push-down-method", "java"]
+tags: ["refused-bequest", "liskov-substitution", "composition-over-inheritance", "push-down-method"]
 contributors: []
 pinned: false
 homepage: false

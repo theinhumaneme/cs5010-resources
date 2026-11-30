@@ -7,8 +7,7 @@ date: 2026-11-27T00:00:00-05:00
 lastmod: 2026-11-27T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Testing"]
-tags: ["tdd", "test-driven development", "junit", "refactoring", "java", "testing"]
+tags: ["tdd", "test-driven development", "junit"]
 contributors: []
 pinned: false
 homepage: false

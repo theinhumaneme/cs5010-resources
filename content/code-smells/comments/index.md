@@ -7,8 +7,7 @@ date: 2026-11-26T00:00:00-05:00
 lastmod: 2026-11-26T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Code Smells"]
-tags: ["comments", "dispensables", "refactoring", "extract-method", "rename", "java"]
+tags: ["comments", "dispensables", "extract-method", "rename"]
 contributors: []
 pinned: false
 homepage: false

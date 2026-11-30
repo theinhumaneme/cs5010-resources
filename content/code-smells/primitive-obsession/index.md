@@ -6,8 +6,7 @@ date: 2026-11-25T00:00:00-05:00
 lastmod: 2026-11-25T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Code Smells"]
-tags: ["primitive-obsession", "refactoring", "value-objects", "replace-primitive-with-object", "records", "java"]
+tags: ["primitive-obsession", "value-objects", "replace-primitive-with-object", "records"]
 contributors: []
 pinned: false
 homepage: false

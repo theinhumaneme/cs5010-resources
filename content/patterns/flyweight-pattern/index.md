@@ -7,8 +7,7 @@ date: 2026-11-27T00:00:00-05:00
 lastmod: 2026-11-27T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Design Patterns"]
-tags: ["flyweight", "structural", "gof", "java", "memory", "immutability"]
+tags: ["flyweight", "structural", "memory", "immutability"]
 contributors: []
 pinned: false
 homepage: false

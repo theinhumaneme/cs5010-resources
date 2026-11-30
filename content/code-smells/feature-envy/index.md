@@ -6,8 +6,7 @@ date: 2026-11-24T00:00:00-05:00
 lastmod: 2026-11-24T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Code Smells"]
-tags: ["feature-envy", "refactoring", "move-method", "law-of-demeter", "tell-dont-ask", "java"]
+tags: ["feature-envy", "move-method", "law-of-demeter", "tell-dont-ask"]
 contributors: []
 pinned: false
 homepage: false

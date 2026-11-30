@@ -7,8 +7,7 @@ date: 2026-11-26T00:00:00-05:00
 lastmod: 2026-11-26T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Code Smells"]
-tags: ["dead-code", "dispensables", "refactoring", "remove-dead-code", "remove-parameter", "version-control", "java"]
+tags: ["dead-code", "dispensables", "remove-dead-code", "remove-parameter", "version-control"]
 contributors: []
 pinned: false
 homepage: false

@@ -7,8 +7,7 @@ date: 2026-11-25T00:00:00-05:00
 lastmod: 2026-11-25T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Design Patterns"]
-tags: ["singleton", "creational", "gof", "java", "dependency-injection", "testing"]
+tags: ["singleton", "creational", "dependency-injection"]
 contributors: []
 pinned: false
 homepage: false

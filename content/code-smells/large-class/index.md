@@ -6,8 +6,7 @@ date: 2026-11-24T00:00:00-05:00
 lastmod: 2026-11-24T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Code Smells"]
-tags: ["large-class", "god-class", "refactoring", "extract-class", "single-responsibility", "java"]
+tags: ["large-class", "god-class", "extract-class", "single-responsibility"]
 contributors: []
 pinned: false
 homepage: false

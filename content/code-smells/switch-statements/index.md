@@ -6,8 +6,7 @@ date: 2026-11-25T00:00:00-05:00
 lastmod: 2026-11-25T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Code Smells"]
-tags: ["switch-statements", "repeated-switches", "refactoring", "polymorphism", "sealed-classes", "java"]
+tags: ["switch-statements", "repeated-switches", "polymorphism", "sealed-classes"]
 contributors: []
 pinned: false
 homepage: false

@@ -6,8 +6,7 @@ date: 2026-11-25T00:00:00-05:00
 lastmod: 2026-11-25T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Fundamentals"]
-tags: ["polymorphism", "liskov", "interfaces", "generics", "substitutability", "java"]
+tags: ["polymorphism", "liskov", "interfaces", "generics", "substitutability"]
 contributors: []
 pinned: false
 homepage: false

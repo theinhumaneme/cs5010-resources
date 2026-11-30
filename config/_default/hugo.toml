@@ -62,7 +62,6 @@ copyRight = "Copyright (c) 2026 Kalyan Mudumby"
 
 [taxonomies]
   contributor = "contributors"
-  category = "categories"
   tag = "tags"
 
 [permalinks]
@@ -84,9 +83,6 @@ copyRight = "Copyright (c) 2026 Kalyan Mudumby"
   threshold = 80
   includeNewer = true
   toLower = false
-    [[related.indices]]
-      name = "categories"
-      weight = 100
     [[related.indices]]
       name = "tags"
       weight = 80

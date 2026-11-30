@@ -6,8 +6,7 @@ date: 2026-11-24T00:00:00-05:00
 lastmod: 2026-11-24T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Fundamentals"]
-tags: ["dynamic-dispatch", "polymorphism", "java", "jvm", "overriding", "overloading"]
+tags: ["dynamic-dispatch", "polymorphism", "jvm", "overriding", "overloading"]
 contributors: []
 pinned: false
 homepage: false

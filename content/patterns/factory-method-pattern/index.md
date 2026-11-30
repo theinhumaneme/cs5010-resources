@@ -7,8 +7,7 @@ date: 2026-11-25T00:00:00-05:00
 lastmod: 2026-11-25T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Design Patterns"]
-tags: ["factory-method", "creational", "gof", "java", "inheritance", "static-factory"]
+tags: ["factory-method", "creational", "inheritance", "static-factory"]
 contributors: []
 pinned: false
 homepage: false

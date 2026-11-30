@@ -7,8 +7,7 @@ date: 2026-11-26T00:00:00-05:00
 lastmod: 2026-11-26T00:00:00-05:00
 draft: false
 weight: 10
-categories: ["Testing"]
-tags: ["jacoco", "code coverage", "gradle", "junit", "java", "testing"]
+tags: ["jacoco", "code coverage", "gradle", "junit"]
 contributors: []
 pinned: false
 homepage: false

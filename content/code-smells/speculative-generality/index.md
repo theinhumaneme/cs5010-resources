@@ -7,8 +7,7 @@ date: 2026-11-26T00:00:00-05:00
 lastmod: 2026-11-26T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Code Smells"]
-tags: ["speculative-generality", "dispensables", "refactoring", "collapse-hierarchy", "inline-class", "remove-parameter", "yagni", "java"]
+tags: ["speculative-generality", "dispensables", "collapse-hierarchy", "inline-class", "remove-parameter", "yagni"]
 contributors: []
 pinned: false
 homepage: false

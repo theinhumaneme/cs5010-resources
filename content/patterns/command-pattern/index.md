@@ -6,8 +6,7 @@ date: 2026-11-24T00:00:00-05:00
 lastmod: 2026-11-24T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Design Patterns"]
-tags: ["command", "behavioral", "gof", "java", "undo", "job-queue"]
+tags: ["command", "behavioral", "undo", "job-queue"]
 contributors: []
 pinned: false
 homepage: false

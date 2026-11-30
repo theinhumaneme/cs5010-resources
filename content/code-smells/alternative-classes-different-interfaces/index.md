@@ -7,8 +7,7 @@ date: 2026-11-26T00:00:00-05:00
 lastmod: 2026-11-26T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Code Smells"]
-tags: ["alternative-classes", "refactoring", "rename-method", "extract-superclass", "adapter", "java"]
+tags: ["alternative-classes", "rename-method", "extract-superclass", "adapter"]
 contributors: []
 pinned: false
 homepage: false

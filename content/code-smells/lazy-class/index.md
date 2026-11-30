@@ -7,8 +7,7 @@ date: 2026-11-26T00:00:00-05:00
 lastmod: 2026-11-26T00:00:00-05:00
 draft: false
 weight: 50
-categories: ["Code Smells"]
-tags: ["lazy-class", "dispensables", "refactoring", "inline-class", "collapse-hierarchy", "java"]
+tags: ["lazy-class", "dispensables", "inline-class", "collapse-hierarchy"]
 contributors: []
 pinned: false
 homepage: false
