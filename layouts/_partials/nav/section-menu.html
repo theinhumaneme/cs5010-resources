@@ -1,0 +1,16 @@
+{{- /*
+  "In this section" list, grouped, with the current lesson highlighted. Context: page.
+  Used by the desktop sidebar and the mobile drop-down. Groups are plain labels (not collapsible:
+  the theme's global <details> styling made collapsible groups look boxy; the flat list reads better).
+  Every link carries data-lesson-link for the read checkmarks (assets/js/progress.js).
+*/ -}}
+{{- $page := . -}}
+{{- $groups := partialCached "nav/section-groups.html" .Section .Section -}}
+{{- range $groups }}
+  {{- if .name }}<p class="section-menu-group">{{ .name }}</p>{{ end }}
+  <ul class="list-unstyled section-menu-list">
+    {{- range .pages }}
+    <li><a class="section-menu-link{{ if eq . $page }} active{{ end }}" href="{{ .RelPermalink }}" data-lesson-link="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
+    {{- end }}
+  </ul>
+{{- end }}

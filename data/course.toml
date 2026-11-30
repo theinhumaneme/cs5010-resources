@@ -1,0 +1,5 @@
+# Reading order of the course sections. Drives cross-section Previous / Next and the 404 catalog.
+order = ["fundamentals", "patterns", "code-smells", "testing"]
+
+# Sections that are a numbered series: lesson headers show "Part N of M".
+series = ["testing"]

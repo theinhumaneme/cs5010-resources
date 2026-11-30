@@ -1,0 +1,110 @@
+# Section navigation: groups and reading order.
+#
+# Drives the grouped section index pages, the "In this section" sidebar on every lesson, and the
+# Previous / Next links. Each entry in `pages` is the lesson's folder name under content/<section>/.
+#
+# Sections without an entry here (testing, fundamentals) are listed as one group ordered by
+# front-matter `weight` (then date, then title). Any lesson missing from a section's groups is still
+# shown, in an "More" group at the end, so new content never disappears from navigation.
+
+[[patterns]]
+  id = "creational"
+  name = "Creational"
+  description = "How objects get made: hide which class is built, and how."
+  pages = [
+    "factory-method-pattern",
+    "abstract-factory-pattern",
+    "builder-pattern",
+    "prototype-pattern",
+    "singleton-pattern",
+  ]
+
+[[patterns]]
+  id = "structural"
+  name = "Structural"
+  description = "How classes and objects are composed into larger structures."
+  pages = [
+    "adapter-pattern",
+    "bridge-pattern",
+    "composite-pattern",
+    "decorator-pattern",
+    "facade-pattern",
+    "flyweight-pattern",
+    "proxy-pattern",
+  ]
+
+[[patterns]]
+  id = "behavioral"
+  name = "Behavioral"
+  description = "How objects share responsibility and talk to each other."
+  pages = [
+    "chain-of-responsibility-pattern",
+    "command-pattern",
+    "interpreter-pattern",
+    "iterator-pattern",
+    "mediator-pattern",
+    "memento-pattern",
+    "observer-pattern",
+    "state-pattern",
+    "strategy-pattern",
+    "template-method-pattern",
+    "visitor-pattern",
+  ]
+
+[[code-smells]]
+  id = "bloaters"
+  name = "Bloaters"
+  description = "Code that has grown so large it is hard to work with."
+  pages = [
+    "long-method",
+    "large-class",
+    "primitive-obsession",
+    "long-parameter-list",
+    "data-clumps",
+  ]
+
+[[code-smells]]
+  id = "object-orientation-abusers"
+  name = "Object-Orientation Abusers"
+  description = "Object-oriented ideas applied incompletely or incorrectly."
+  pages = [
+    "switch-statements",
+    "temporary-field",
+    "refused-bequest",
+    "alternative-classes-different-interfaces",
+  ]
+
+[[code-smells]]
+  id = "change-preventers"
+  name = "Change Preventers"
+  description = "One change forces many edits in many places."
+  pages = [
+    "divergent-change",
+    "shotgun-surgery",
+    "parallel-inheritance-hierarchies",
+  ]
+
+[[code-smells]]
+  id = "dispensables"
+  name = "Dispensables"
+  description = "Things the code would be cleaner without."
+  pages = [
+    "comments",
+    "duplicate-code",
+    "lazy-class",
+    "data-class",
+    "dead-code",
+    "speculative-generality",
+  ]
+
+[[code-smells]]
+  id = "couplers"
+  name = "Couplers"
+  description = "Classes tied together too tightly, or hidden behind too much delegation."
+  pages = [
+    "feature-envy",
+    "inappropriate-intimacy",
+    "message-chains",
+    "middle-man",
+    "incomplete-library-class",
+  ]

@@ -1,0 +1,38 @@
+{{- /*
+  Returns the ordered navigation groups for a section, as a slice of dicts:
+    { id, name, description, pages }
+  Source of truth: data/navigation.toml. Sections without config become one unnamed group
+  ordered by weight. Lessons not listed in any group are appended in a "More" group.
+
+  Usage: {{ $groups := partialCached "nav/section-groups.html" .Section .Section }}
+  Context: the section name (string).
+*/ -}}
+{{- $section := . -}}
+{{- $sec := site.GetPage (printf "/%s" $section) -}}
+{{- $all := slice -}}
+{{- with $sec }}{{ $all = .RegularPages.ByWeight }}{{ end -}}
+{{- $groups := slice -}}
+{{- $listed := slice -}}
+{{- with index site.Data.navigation $section -}}
+  {{- range . -}}
+    {{- $pages := slice -}}
+    {{- range .pages -}}
+      {{- with site.GetPage (printf "/%s/%s" $section .) -}}
+        {{- $pages = $pages | append . -}}
+        {{- $listed = $listed | append .File.ContentBaseName -}}
+      {{- else -}}
+        {{- warnf "data/navigation.toml: no page %q in section %q" . $section -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $groups = $groups | append (dict "id" .id "name" .name "description" (.description | default "") "pages" $pages) -}}
+  {{- end -}}
+{{- end -}}
+{{- $rest := slice -}}
+{{- range $all -}}
+  {{- if not (in $listed .File.ContentBaseName) }}{{ $rest = $rest | append . }}{{ end -}}
+{{- end -}}
+{{- with $rest -}}
+  {{- $name := cond (gt (len $groups) 0) "More" "" -}}
+  {{- $groups = $groups | append (dict "id" "more" "name" $name "description" "" "pages" .) -}}
+{{- end -}}
+{{- return $groups -}}
