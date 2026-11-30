@@ -1,0 +1,32 @@
+{{ define "main" }}
+<div class="row justify-content-center pt-3 pb-5">
+  <div class="col-md-12 col-lg-10 col-xl-9">
+    <article class="not-found">
+      <h1 class="text-center">Page not found</h1>
+      <p class="text-center lead">That page doesn't exist or has moved. Try the search, or pick a lesson below.</p>
+      <p class="lead text-center" data-did-you-mean hidden>Did you mean <a href="#"></a>?</p>
+      <p class="text-center"><button type="button" class="btn btn-primary rounded-pill" data-open-search>Search lessons</button></p>
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4 not-found-catalog">
+        {{- range site.Data.course.order }}
+        {{- $sec := site.GetPage (printf "/%s" .) }}
+        {{- $groups := partialCached "nav/section-groups.html" . . }}
+        {{- with $sec }}
+        <div class="col">
+          <h2 class="h5"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          {{- range $groups }}
+          {{- if .name }}<p class="section-menu-group">{{ .name }}</p>{{ end }}
+          <ul class="list-unstyled section-menu-list">
+            {{- range .pages }}
+            <li><a class="section-menu-link" href="{{ .RelPermalink }}" data-lesson-link="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+            {{- end }}
+          </ul>
+          {{- end }}
+        </div>
+        {{- end }}
+        {{- end }}
+      </div>
+    </article>
+  </div>
+</div>
+{{ end }}
